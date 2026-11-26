@@ -1,17 +1,52 @@
+/* ========================================================
+   1. Farbvariablen für den Normalen Modus (Hell)
+   Standard Farben für Seite definieren 
+   ======================================================== */
+:root {
+  --primary-color: #2c3e50; /* Dunkelblau für Header, Buttons & Tabellenkopf */
+  --primary-hover: #34495e; /* Etwas helleres Blau beim Drüberfahren */
+  --bg-page: #f5f5f5;      /* Hellgrauer Hintergrund der gesamten Seite */
+  --bg-card: white;        /* Weißer Hintergrund für Produktkarten & Tabelle */
+  --text-color: #333;      /* Fast schwarzer Text für gute Lesbarkeit */
+  --border-color: #ddd;    /* Helle Trennlinien in Tabellen */
+}
+
+
+/* ========================================================
+   2. Farbvariablen für den Dark Mode 
+   ======================================================== */
+body.dark-mode {
+  --primary-color: #3498db; /* Helles Blau als Akzentfarbe im Dunkeln */
+  --primary-hover: #2980b9;
+  --bg-page: #121212;      /* Dunkler Seitenhintergrund */
+  --bg-card: #1e1e1e;      /* Dunkle Produktkarten & Tabelle */
+  --text-color: #f1f1f1;   /* Helle Schrift */
+  --border-color: #333;    /* Dunkle Trennlinie */
+}
+
 body {
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
   margin: 20px;
   /* Abstand zum Browserrand */
-  background: #f5f5f5;
-  color: #333;
+  background: var(--bg-page);
+  color: var(--text-color);
 }
 
 header {
-  background: #2c3e50;
+  background:var(--primary-color); 
   color: white;
   text-align: center;
   padding: 20px;
   /* Innenabstand für den Text */
+}
+
+
+.header-leiste {
+  display: flex;
+  justify-content: space-between; /* Schiebt Warenkorb nach links & Button nach rechts */
+  align-items: center;            /* Bringt beide auf dieselbe Höhe */
+  max-width: 1000px;              /* Gleiche Breite wie der Rest der Seite */
+  margin: 15px auto 0 auto;       /* Zentriert die Leiste */
 }
 
 main {
@@ -32,7 +67,7 @@ main {
 
 /* Macht aus jedem Produkt eine schicke weiße Karte, wie ein Rahmen*/
 article {
-  background: white;
+  background: var(--bg-card);
   padding: 20px;
   border-radius: 8px;
   /* abgerundete Ecken */
@@ -61,7 +96,7 @@ article button {
 }
 
 button {
-  background-color: #2c3e50;
+  background-color: var(--primary-color);
   color: white;
   border: none;
   padding: 8px 12px;
@@ -71,7 +106,7 @@ button {
 }
 
 button:hover {
-  background-color: #34495e;
+  background-color: var(--primary-hover);
   /* wird beim Drüberfahren leicht heller */
 }
 
@@ -86,7 +121,7 @@ table {
   /* nutzt die volle Breite des Bildschirms */
   border-collapse: collapse;
   /*  verschmilzt doppelte Linien zu einer sauberen Kante */
-  background: white;
+  background: var(--bg-card);
   /* weiße Tabelle wie die Produktkarten */
   border-radius: 8px;
   /* abgerundete Ecken */
@@ -103,13 +138,13 @@ td {
   /* Text klebt nicht mehr am Rand */
   text-align: left;
   /* linksbündiger Text */
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--border-color);
   /*  graue Trennlinie unter jeder Zeile */
 }
 
 /* Dunkelblauer Tabellenkopf (passend zu  Header) */
 th {
-  background-color: #2c3e50;
+  background-color: var(--primary-color);
   color: white;
 }
 
@@ -126,6 +161,30 @@ input[type="email"], textarea {
   box-sizing: border-box;
 }
 
+
+/* =========================================================
+   MOBILE ANSICHT (Handys & kleine Bildschirme bis 768px)
+   ======================================================== */
+@media (max-width: 768px) {
+
+  /* 1. Produkte auf dem Handy untereinander stapeln (1 Spalte statt 3) */
+  .produkte {
+    grid-template-columns: 1fr;
+  }
+
+  /* 2.  Macht die Tabelle seitlich wischbar/scrollbar, 
+     damit nichts abgeschnitten wird  */
+  table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  /* 3. Etwas weniger Rand auf kleinen Bildschirmen */
+  body {
+    margin: 10px;
+  }
+}
 
 
 

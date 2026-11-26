@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin – 123 Shop</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="scriptAdmin.js" defer></script> 
+  <script src="theme.js" defer></script>
 </head>
 
 <body>
@@ -15,94 +17,49 @@
   </header>
 
   <main>
-
-    <h2>Eingegangene Support-Tickets</h2>
-    <p>Übersicht aller eingegangenen Kundenanfragen und Störungsmeldungen zur Bearbeitung und Statusverwaltung.</p>
+    <h2>Offene Support-Tickets</h2>
+    <p>Übersicht aller neuen Kundenanfragen. Klicke auf „Erledigt“, um ein Ticket zu verschieben.</p>
 
     <table>
-      <!--thead: Table Head (Kopfbereich)-->
       <thead>
-
-
-        <!--tr: Table row-->
         <tr>
-          <!--th: Table header-->
           <th>Ticket-ID</th>
           <th>Kunden-Kontakt</th>
           <th>Fehlerbeschreibung</th>
-          <th>Eingangsdatum</th>
           <th>Status</th>
-          <th>Aktionen</th>
+          <th>Aktion</th>
         </tr>
-
       </thead>
+      <!-- Hier baut JavaScript automatisch die offenen Tickets ein: -->
+      <tbody id="tabelle_offen"></tbody>
+    </table>
 
-      <tbody>
+    <br><hr><br>
 
+    <h2>Erledigte Support-Tickets</h2>
+    <p>Bereits bearbeitete Tickets. Können bei Bedarf gelöscht werden.</p>
 
-        <!--ticket 1-->
+    <table>
+      <thead>
         <tr>
-          <!--td: Table Data (normale Zelle)-->
-          <td>#1001</td>
-          <td>m.schmidt@beispiel.de</td>
-          <td>Bluetooth-Kopplung bricht nach Firmware-Update ab</td>
-          <td>14.10.2026</td>
-          <td>Offen</td>
-          <td>
-            <button>Erledigt</button>
-            <button>Löschen</button>
-          </td>
+          <th>Ticket-ID</th>
+          <th>Kunden-Kontakt</th>
+          <th>Fehlerbeschreibung</th>
+          <th>Status</th>
+          <th>Aktion</th>
         </tr>
-
-
-
-
-<!--Ticket 2-->
-        <tr>
-          <!--td: Table Data (normale Zelle)-->
-          <td>#1002</td>
-          <td>rainerzufall@gmail.com</td>
-          <td>Tastatur tasten geben keine ausgabe aus </td>
-          <td>15.10.2026</td>
-          <td>erledigt</td>
-          <td>
-            <button>Erledigt</button>
-            <button>Löschen</button>
-          </td>
-        </tr>
-
-
-<!--Ticket 3-->
-        <tr>
-          <!--td: Table Data (normale Zelle)-->
-          <td>#1003</td>
-          <td>wuttobi@gmx.de</td>
-          <td>Precision Pro maus lässt sich nicht laden </td>
-          <td>12.10.2026</td>
-          <td>Offen</td>
-          <td>
-            <button>Erledigt</button>
-            <button>Löschen</button>
-          </td>
-        </tr>
-
-
-      </tbody>
-
+      </thead>
+      <!-- Hier baut JavaScript automatisch die erledigten Tickets ein: -->
+      <tbody id="tabelle_erledigt"></tbody>
     </table>
 
     <br>
-    <p><a href="Index.html">← Zurück zur Shop-Übersicht</a></p>
-
-
-
-
-
+    <p><a href="index.html">← Zurück zur Shop-Übersicht</a></p>
   </main>
 
   <footer>
     <hr>
-    <p><a href="Impressum.html">Impressum</a></p>
+    <p><a href="impressum.html">Impressum</a></p>
   </footer>
 
 </body>
